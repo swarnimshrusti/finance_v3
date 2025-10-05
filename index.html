@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Swarnim Shrushti — Celebrating Togetherness</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <img src="logo.jpg" alt="logo" class="hero-logo">
+      <h1 class="hero-title">Swarnim Shrushti</h1>
+      <p class="hero-tag">Celebrating Togetherness</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-label">Total Income (Contributions + Donations)</div>
+        <div class="kpi-value" id="kpi-income">₹32,391</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Total Expenses</div>
+        <div class="kpi-value" id="kpi-expenses">₹29,050</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Balance</div>
+        <div class="kpi-value" id="kpi-balance">₹3,341</div>
+      </div>
+    </section>
+
+    <section class="charts-row">
+      <div class="card chart-card">
+        <h3>Income Breakdown (Contributions vs. Donations)</h3>
+        <canvas id="pieChart"></canvas>
+      </div>
+
+      <div class="card chart-card">
+        <h3>Financial Flow (Waterfall View)</h3>
+        <canvas id="waterfallChart"></canvas>
+      </div>
+    </section>
+
+    <section class="tables-row">
+      <div class="card table-card">
+        <div class="table-header">
+          <h3>Income Breakdown</h3>
+          <div class="controls">
+            <label>Filter:</label>
+            <select id="income-filter">
+              <option value="all">All</option>
+              <option value="contribution">Contributions</option>
+              <option value="donation">Donations</option>
+            </select>
+            <button onclick="exportTableCSV('income-table','income')">CSV</button>
+            <button onclick="exportTablePDF('income-table','income')">PDF</button>
+          </div>
+        </div>
+        <table id="income-table">
+          <thead>
+            <tr>
+              <th data-col="from">From ▲▼</th>
+              <th data-col="flat">Flat# ▲▼</th>
+              <th data-col="contribution">Contribution (₹) ▲▼</th>
+              <th data-col="donation">Donation (₹) ▲▼</th>
+              <th data-col="total">Total (₹) ▲▼</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-header">
+          <h3>Expenses</h3>
+          <div class="controls">
+            <button onclick="exportTableCSV('expense-table','expenses')">CSV</button>
+            <button onclick="exportTablePDF('expense-table','expenses')">PDF</button>
+          </div>
+        </div>
+        <table id="expense-table">
+          <thead><tr><th>From</th><th>Flat#</th><th>Spend Amount (₹)</th><th>Description</th></tr></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2025 Swarnim Shrushti</footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
